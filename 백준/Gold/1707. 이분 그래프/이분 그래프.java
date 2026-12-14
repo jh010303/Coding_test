@@ -1,6 +1,5 @@
 import java.io.*;
 import java.util.*;
-
 public class Main {
 	static int v,e;
 	static List<List<Integer>> graph = new ArrayList<>();
@@ -44,20 +43,11 @@ public class Main {
 	}
 	
 	static boolean bfs() {
-		boolean flag = true;
-		
 		for(int j=0; j<colors.length; j++) {
-			que.clear();
-			if(!flag) {
-				break;
-			}
 			if(colors[j]==0) {
 				colors[j]=1;
 				que.offer(j);
 				while(!que.isEmpty()) {
-					if(!flag) {
-						break;
-					}
 					int cn = que.poll(); int ccolor = colors[cn];
 					for(int i=0; i<graph.get(cn).size(); i++) {
 						int nn = graph.get(cn).get(i); 
@@ -68,14 +58,14 @@ public class Main {
 							colors[nn] = returnColor(ccolor);
 						}
 						else if(ncolor==ccolor) {
-							flag = false;
+							return false;
 						}
 					}
 				}
 			}
 		}
 	
-		return flag;
+		return true;
 	}
 	
 	static int returnColor(int color) {
