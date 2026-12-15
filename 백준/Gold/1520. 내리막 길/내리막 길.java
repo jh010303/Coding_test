@@ -6,7 +6,6 @@ public class Main {
 	static int[] dy = {0,0,1,-1};
 	static int n,m;
 	static int[][] arr,dp;
-	static boolean[][] visited;
 	
 	public static void main(String[] args) throws Exception{
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
@@ -15,7 +14,6 @@ public class Main {
 		m = Integer.parseInt(st.nextToken());
 		n = Integer.parseInt(st.nextToken());
 		
-		visited = new boolean[m][n];
 		arr = new int[m][n];
 		dp = new int[m][n];
 		
@@ -29,7 +27,6 @@ public class Main {
 			}
 		}
 		
-		visited[0][0] = true;
 		System.out.println(backTracking(0,0,arr[0][0]));
 	}
 	
@@ -46,12 +43,10 @@ public class Main {
 		for(int i=0; i<4; i++) {
 			int ny = y+dy[i];
 			int nx = x+dx[i];
-			if(ny<0 || nx<0 || ny>=m || nx>=n || visited[ny][nx] || arr[ny][nx]>=bef) {
+			if(ny<0 || nx<0 || ny>=m || nx>=n || arr[ny][nx]>=bef) {
 				continue;
 			}
-			visited[ny][nx]=true;
 			temp+=backTracking(ny,nx,arr[ny][nx]);
-			visited[ny][nx]=false;
 		}
 		
 		dp[y][x] = temp;
